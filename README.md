@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,50:164E63,100:2563EB&height=180&section=header&text=EVENT%20MANAGEMENT%20SYSTEM&fontSize=38&fontColor=FFFFFF&fontAlignY=50&animation=fadeIn&stroke=36CFC9&strokeWidth=3" width="100%" alt="Event Management System"/>
@@ -82,137 +81,30 @@ Conditional Expressions| "CASE"
 |---|---|---|
 | Venues | `venue_id` | — |
 | Organizers | `organizer_id` | — |
-| Events | `event_id` | `venue_id`, `organizer_id` |
+| Events | `event_id` | `venue_id`, `organizer_id` |## 🔄 Project Workflow
+
+```mermaid
+flowchart TD
+    A(["🚀 Start"]) --> B["🗄️ Create Database"]
+    B --> C["📋 Create Tables"]
+    C --> D["🔗 Set Primary & Foreign Keys"]
+    D --> E["📥 Insert Records"]
+    E --> F["⚙️ Perform CRUD Operations"]
+    F --> G["🔍 Execute SQL Queries"]
+    G --> H["📊 Analyze Events & Payments"]
+    H --> I(["✅ End"])
+
+    style A fill:#BBF7D0,stroke:#16A34A,stroke-width:2px,color:#000
+    style B fill:#BFDBFE,stroke:#2563EB,stroke-width:2px,color:#000
+    style C fill:#DDD6FE,stroke:#7C3AED,stroke-width:2px,color:#000
+    style D fill:#FDE68A,stroke:#D97706,stroke-width:2px,color:#000
+    style E fill:#A7F3D0,stroke:#059669,stroke-width:2px,color:#000
+    style F fill:#FBCFE8,stroke:#DB2777,stroke-width:2px,color:#000
+    style G fill:#FED7AA,stroke:#EA580C,stroke-width:2px,color:#000
+    style H fill:#BAE6FD,stroke:#0284C7,stroke-width:2px,color:#000
+    style I fill:#BBF7D0,stroke:#16A34A,stroke-width:2px,color:#000
 | Attendees | `attendee_id` | — |
 | Tickets | `ticket_id` | `event_id`, `attendee_id` |
 | Payments | `payment_id` | `ticket_id` |
 
 
-## ⚡ Quick Navigation
-
-- [🌟 Project Overview](#-project-overview)
-- [✨ Features](#-features)
-- [🧰 Concepts Used](#-concepts-used)
-- [🗄️ Database Schema](#️-database-schema)
-- [🔄 Program Flowchart](#-program-flowchart)
-- [🏗️ Method Structure](#️-method-structure)
-- [🧠 Explanation](#-explanation)
-- [📸 Screenshot](#-screenshot)
-- [📁 Project Structure](#-project-structure)
-- [👩‍💻 Author](#-author)
-
-
-## 🔄 Database Relationship Diagram
-
-```mermaid
-erDiagram
-    VENUES ||--o{ EVENTS : hosts
-    ORGANIZERS ||--o{ EVENTS : manages
-    EVENTS ||--o{ TICKETS : has
-    ATTENDEES ||--o{ TICKETS : books
-    TICKETS ||--o{ PAYMENTS : receives
-
-    VENUES {
-        int venue_id PK
-        varchar venue_name
-        varchar location
-        int capacity
-    }
-
-    ORGANIZERS {
-        int organizer_id PK
-        varchar organizer_name
-        varchar contact_email
-        varchar phone_number
-    }
-
-    EVENTS {
-        int event_id PK
-        date event_date
-        int venue_id FK
-        int organizer_id FK
-        decimal ticket_price
-        int total_seats
-        int available_seats
-    }
-
-    ATTENDEES {
-        int attendee_id PK
-        varchar name
-        varchar email
-        varchar phone_number
-    }
-
-    TICKETS {
-        int ticket_id PK
-        int event_id FK
-        int attendee_id FK
-        date booking_date
-        enum status
-    }
-
-    PAYMENTS {
-        int payment_id PK
-        int ticket_id FK
-        decimal amount_paid
-        enum payment_status
-        datetime payment_date
-    }
-
-## 🔄 Database Relationship Diagram
-
-
-```mermaid
-erDiagram
-    VENUES ||--o{ EVENTS : hosts
-    ORGANIZERS ||--o{ EVENTS : manages
-    EVENTS ||--o{ TICKETS : has
-    ATTENDEES ||--o{ TICKETS : books
-    TICKETS ||--o{ PAYMENTS : receives
-
-    VENUES {
-        int venue_id PK
-        varchar venue_name
-        varchar location
-        int capacity
-    }
-
-    ORGANIZERS {
-        int organizer_id PK
-        varchar organizer_name
-        varchar contact_email
-        varchar phone_number
-    }
-
-    EVENTS {
-        int event_id PK
-        date event_date
-        int venue_id FK
-        int organizer_id FK
-        decimal ticket_price
-        int total_seats
-        int available_seats
-    }
-
-    ATTENDEES {
-        int attendee_id PK
-        varchar name
-        varchar email
-        varchar phone_number
-    }
-
-    TICKETS {
-        int ticket_id PK
-        int event_id FK
-        int attendee_id FK
-        date booking_date
-        enum status
-    }
-
-    PAYMENTS {
-        int payment_id PK
-        int ticket_id FK
-        decimal amount_paid
-        enum payment_status
-        datetime payment_date
-    }
